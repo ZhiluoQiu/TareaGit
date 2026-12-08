@@ -15,7 +15,7 @@ jobs:
         env:
  
           TOKEN: ${{ secrets.DEV_TOKEN }}
-          LOCAL_DEV_TOKEN: "C:\Users\qzhil\Desktop\selfrun\LOCAL_DEV_TOKEN.txt"
+          LOCAL_DEV_TOKEN: C:\Users\qzhil\Desktop\selfrun\LOCAL_DEV_TOKEN.txt
  
         run: |
  
