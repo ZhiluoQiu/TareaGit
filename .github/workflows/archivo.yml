@@ -19,7 +19,7 @@ jobs:
  
         run: |
 
-          $LOCAL_DEV_TOKEN = (Get-Content -LiteralPath $env:LOCAL_TOKEN_PATH -Raw).Trim()
+          LOCAL_DEV_TOKEN = (Get-Content -LiteralPath $env:LOCAL_TOKEN_PATH -Raw).Trim()
  
           if ($env:TOKEN -eq $env:LOCAL_DEV_TOKEN) {
  
