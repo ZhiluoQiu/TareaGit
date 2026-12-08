@@ -15,11 +15,12 @@ jobs:
         env:
  
           TOKEN: ${{ secrets.DEV_TOKEN }}
-          LOCAL_TOKEN_PATH: C:\Users\qzhil\Desktop\selfrun\LOCAL_DEV_TOKEN.txt
+          
  
         run: |
 
-          LOCAL_DEV_TOKEN = (Get-Content -LiteralPath $env:LOCAL_TOKEN_PATH -Raw).Trim()
+          $filePath = "C:\Users\qzhil\Desktop\selfrun\LOCAL_DEV_TOKEN.txt"
+          $env:LOCAL_DEV_TOKEN = (Get-Content -Path $filePath -Raw).Trim()
  
           if ($env:TOKEN -eq $env:LOCAL_DEV_TOKEN) {
  
