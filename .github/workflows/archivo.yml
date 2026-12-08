@@ -15,6 +15,7 @@ jobs:
         env:
  
           TOKEN: ${{ secrets.DEV_TOKEN }}
+          LOCAL_DEV_TOKEN: ${{ env.LOCAL_DEV_TOKEN }}
  
         run: |
  
