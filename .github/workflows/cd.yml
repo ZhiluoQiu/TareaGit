@@ -16,13 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Incrementar versión en el README
-        run:  |
+        run: |
           LAST=$(grep -oP 'AppVersion-\K[0-9]+' README.md | tail -1)
           Next=$((LAST + 1))
           FECHA=$(date '+%d/%m/%Y %H:%M')
           echo "- AppVersion-$NEXT - $FECHA" >> README.md
       - name: Commit y push del README
-        run:  |
+        run: |
           git config user.name "github-actions [bot]"
           git config user.email "github-actions [bot]@users.noreply.github.com"
           git add README.md
@@ -33,11 +33,10 @@ jobs:
     needs: bump-version
     runs-on: self-hosted
     steps:
-      -  uses: actions/checkout@v4
-      -  name: Validar entorno de producción
+      - uses: actions/checkout@v4
+      - name: Validar entorno de producción
         env:
-          TOKEN: ${{ secrets.PROD_TOKEN}}
-
+          TOKEN: ${{ secrets.PROD_TOKEN }}
         run: |
           if ($env:TOKEN -eq $env:LOCAL_PROD_TOKEN) {
             Write-Host "CD: validación de producción correcta - listo para desplegar"
