@@ -18,7 +18,7 @@ jobs:
       - name: Incrementar versión en el README
         run: |
           LAST=$(grep -oP 'AppVersion-\K[0-9]+' README.md | tail -1)
-          Next=$((LAST + 1))
+          NEXT=$((LAST + 1))
           FECHA=$(date '+%d/%m/%Y %H:%M')
           echo "- AppVersion-$NEXT - $FECHA" >> README.md
       - name: Commit y push del README
